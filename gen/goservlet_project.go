@@ -3,7 +3,10 @@ package gen
 import (
 	cors "github.com/gin-contrib/cors"
 	gin "github.com/gin-gonic/gin"
+	basic "github.com/wanjm/gosdemo/basic"
 	biz "github.com/wanjm/gosdemo/sys/biz"
+	dal "github.com/wanjm/gosdemo/sys/dal"
+	gorm "gorm.io/gorm"
 	reflect "reflect"
 	sync "sync"
 )
@@ -63,11 +66,22 @@ func run(wg *sync.WaitGroup, config Config) {
 const TraceId = "TraceId"
 
 var (
-	__global__0 *biz.User
+	__global_userDb_0 *gorm.DB
+	__global_bookDb_1 *gorm.DB
+	__global__2       *dal.UserDal
+	__global__3       *biz.User
 )
 
 func initVariable() {
-	__global__0 = &biz.User{}
+	__global_userDb_0 = basic.ConnectDB()
+	__global_bookDb_1 = basic.ConnectBookDB()
+	__global__2 = &dal.UserDal{
+		UserDb: __global_userDb_0,
+		BookDb: __global_bookDb_1,
+	}
+	__global__3 = &biz.User{
+		UserDal: __global__2,
+	}
 }
 
 var nameValue map[string]interface{}
@@ -97,9 +111,17 @@ func PrepareTest() {
 	typeValue = make(map[reflect.Type]interface{})
 	nameValue = make(map[string]interface{})
 
-	nameValue[""] = __global__0
+	nameValue[""] = __global__3
 
-	typeValue[reflect.TypeOf(__global__0)] = __global__0
+	nameValue["bookDb"] = __global_bookDb_1
+
+	nameValue["userDb"] = __global_userDb_0
+
+	typeValue[reflect.TypeOf(__global__3)] = __global__3
+
+	typeValue[reflect.TypeOf(__global_userDb_0)] = __global_userDb_0
+
+	typeValue[reflect.TypeOf(__global__2)] = __global__2
 
 }
 func initServer() {

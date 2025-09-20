@@ -30,17 +30,16 @@ type Coder interface {
 
 func filter_filter_CheckToken(c *gin.Context) {
 	res := filter.CheckToken(c, &c.Request)
-	errorCode, errMessage := getErrorCode(res)
-	if errorCode != 0 {
+	if res.Code != 0 {
 		cJSON(c, 200, Response{
-			Code:    errorCode,
-			Message: errMessage,
+			Code:    int(res.Code),
+			Message: res.Message,
 		})
 		c.Abort()
 	}
 }
 func init_servlet_biz_User_router(engine *gin.Engine) {
-	receiver := __global__0
+	receiver := __global__3
 	engine.POST("user/say_hello", func(c *gin.Context) {
 
 		request := &schema.Hello{

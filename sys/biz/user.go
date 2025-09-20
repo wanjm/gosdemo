@@ -3,11 +3,13 @@ package biz
 import (
 	"context"
 
+	"github.com/wanjm/gosdemo/sys/dal"
 	"github.com/wanjm/gosdemo/sys/schema"
 )
 
 // @gos type="servlet"
 type User struct {
+	UserDal *dal.UserDal
 }
 
 // @gos url="user/say_hello"; title="say hello"
