@@ -3,6 +3,7 @@ package gen
 import (
 	cors "github.com/gin-contrib/cors"
 	gin "github.com/gin-gonic/gin"
+	biz "github.com/wanjm/gosdemo/sys/biz"
 	reflect "reflect"
 	sync "sync"
 )
@@ -61,6 +62,14 @@ func run(wg *sync.WaitGroup, config Config) {
 
 const TraceId = "TraceId"
 
+var (
+	__global__0 *biz.User
+)
+
+func initVariable() {
+	__global__0 = &biz.User{}
+}
+
 var nameValue map[string]interface{}
 var typeValue map[reflect.Type]interface{}
 
@@ -88,9 +97,18 @@ func PrepareTest() {
 	typeValue = make(map[reflect.Type]interface{})
 	nameValue = make(map[string]interface{})
 
+	nameValue[""] = __global__0
+
+	typeValue[reflect.TypeOf(__global__0)] = __global__0
+
 }
 func initServer() {
 	servers = make(map[string]*server)
+
+	servers["servlet"] = &server{
+		filters:       gin.HandlersChain{},
+		routerInitors: []func(*gin.Engine){init_servlet_biz_User_router},
+	}
 
 }
 
@@ -107,6 +125,7 @@ func register(name string, router *gin.Engine) {
 // gened by mp.genPrepare
 func Prepare() {
 	//from mp.InitFuncs4All
+	initVariable()
 }
 
 func prepare() {
